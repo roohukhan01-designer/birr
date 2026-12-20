@@ -34,7 +34,8 @@ jobs:
           cp ./*.java "$PKG/"
           mkdir -p android/app/src/main/res/values android/app/src/main/res/drawable android/app/src/main/res/drawable-nodpi
           cp roohu_colors.xml android/app/src/main/res/values/roohu_colors.xml
-          cp splash.xml android/app/src/main/res/drawable/splash.xml
+          # Keep Capacitor's generated drawable/splash.png; copying splash.xml here
+          # would create two resources with the same name and fail resource merging.
           cp splash_icon.png android/app/src/main/res/drawable-nodpi/splash_icon.png
           cp splash_logo.png android/app/src/main/res/drawable-nodpi/splash_logo.png
           python3 - <<'PY'
